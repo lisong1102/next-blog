@@ -4,6 +4,7 @@ import utilStyles from "../styles/utils.module.css";
 import { getSortedPostsData } from "../lib/post";
 
 export default function Home({ postsData }) {
+  console.log(postsData, "ppp");
   return (
     <Layout home>
       <Head>
@@ -34,6 +35,7 @@ export default function Home({ postsData }) {
   );
 }
 
+//getStaticProps是在服务端构建时调用的函数，用于获取静态页面的 props
 export async function getStaticProps() {
   const postsData = await getSortedPostsData();
   return {
